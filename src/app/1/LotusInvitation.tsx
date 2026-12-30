@@ -170,7 +170,6 @@ export default function LotusInvitation({ dates }: { dates: DateParts[] }) {
         <RsvpForm key={guest} defaultName={guest} si={si}/>
       </Reveal>
       <Reveal className="closing">
-        <img src="/images/couple-kiss.webp" width={670} height={844} alt="" />
         <p>{names[0]} {si ? "සහ" : "&"} {names[1]}</p>
       </Reveal>
     </section>
