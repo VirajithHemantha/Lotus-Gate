@@ -1,0 +1,503 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+
+:root {
+  --brown: #3b2219;
+  --paper: #faf5f2;
+  --ink: #3b2219;
+  --serif-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --serif-caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+}
+
+.scene {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #fdf9f4 0%, #f5ebe0 55%, #e8d8c7 100%);
+  color: var(--ink);
+  font-family: var(--serif-caps);
+}
+.scene.is-open {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.is-open {
+    scroll-behavior: auto;
+  }
+}
+/* first screen: the envelope */
+.stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2svh;
+  padding: 3svh 0;
+  overflow: hidden;
+}
+
+/* ---------- Greeting & footer ---------- */
+
+.greeting {
+  text-align: center;
+  min-height: 3.4em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.greeting-name {
+  font-size: clamp(20px, 3.2svh, 26px);
+  line-height: 1.35;
+  padding: 0 20px;
+}
+.greeting-sub {
+  font-size: clamp(14px, 2svh, 16px);
+  letter-spacing: 0.06em;
+  color: #7d5a26;
+  margin-top: 0.3em;
+}
+
+.link-btn {
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: inherit;
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0.6em 0.2em;
+  cursor: pointer;
+}
+.pulse {
+  animation: pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+/* ---------- Envelope: dark chocolate paper, gold line on the flap ---------- */
+
+.envelope {
+  --w: min(84vw, 440px, 50svh);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.45);
+}
+/* the inside, seen once the flap lifts */
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #63463a 0%, #43291f 45%, #271816 75%);
+  box-shadow: 0 2px 4px rgba(74, 44, 28, 0.25), 0 14px 28px -8px rgba(74, 44, 28, 0.35), 0 44px 70px -24px rgba(74, 44, 28, 0.5);
+}
+/* each fold is drawn over the full envelope */
+.env-flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.env-flap-shape {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 2px 5px rgba(10, 4, 2, 0.5));
+}
+.env-flap-shape path {
+  vector-effect: non-scaling-stroke;
+}
+/* a hair of light along each cut paper edge */
+.env-edge {
+  stroke: rgba(255, 228, 200, 0.13);
+  stroke-width: 1;
+}
+.env-gold {
+  fill: none;
+  stroke: #d4ae6a;
+  stroke-width: 1.1;
+}
+/* fine paper grain */
+.env-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  font-size: calc(var(--w) * 0.2);
+  color: #d4ae6a;
+}
+.env-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.monogram {
+  display: block;
+  height: 1.25em;
+  width: auto;
+  fill: currentColor;
+}
+
+/* ---------- RSVP form ---------- */
+
+.rsvp-submit {
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: clamp(11px, 1.6svh, 13px);
+  padding: 0.9em 2.6em 0.9em 2.9em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.rsvp-form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+.rsvp-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rsvp-input {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 0;
+  padding: 6px 2px;
+  outline: none;
+}
+.rsvp-input:focus {
+  border-bottom-color: var(--ink);
+}
+.rsvp-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rsvp-option {
+  font-family: var(--serif-caps) !important;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 6px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.rsvp-option.is-active {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--paper);
+}
+.rsvp-error {
+  font-size: 12px;
+  color: #9b2c1f;
+  text-align: center;
+}
+.rsvp-submit {
+  margin-top: 4px;
+  align-self: center;
+  color: var(--paper);
+  background: var(--brown);
+  border: 1px solid var(--brown);
+}
+.rsvp-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rsvp-done {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+}
+.rsvp-thanks {
+  font-family: var(--serif-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 14px;
+}
+
+/* ---------- Music toggle ---------- */
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 231, 0.45);
+  background: rgba(59, 34, 25, 0.55);
+  cursor: pointer;
+}
+.music-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #f3ece7;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- Hero ---------- */
+/* the stage stays underneath while the hero fades in over it */
+.is-open .stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+}
+.hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 36px;
+  text-align: center;
+  color: #f3ece7;
+}
+.hero-bg-fade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, #3d2720 0%, #271816 65%, #1f1210 100%);
+}
+.hero-inner,
+.hero-inner + * {
+  position: relative;
+}
+.hero-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6svh;
+  padding-bottom: 3svh;
+}
+.hero-mark {
+  color: #d4ae6a;
+  font-size: clamp(150px, 33svh, 290px);
+}
+.hero-names {
+  font-size: clamp(34px, 10.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-amp {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: 0.7em;
+  color: #d4ae6a;
+}
+.hero-date {
+  margin-top: 2svh;
+  font-size: 16px;
+  color: #e6c98a;
+}
+@media (min-width: 900px) {
+  .hero-inner {
+    flex-direction: row;
+    gap: 8vw;
+  }
+  .hero-mark {
+    font-size: min(54svh, 32vw);
+  }
+  .hero-inner > :last-child {
+    text-align: left;
+  }
+  .hero-names {
+    font-size: clamp(48px, 5vw, 68px);
+  }
+}
+
+/* fine gold frame, like the edge of a printed card */
+.hero-bg-fade::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 174, 106, 0.45);
+  pointer-events: none;
+}
+
+/* ---------- Sections below the hero ---------- */
+.details {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  padding: 0 24px 40px;
+}
+.section {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 72px 0;
+}
+.section + .section {
+  border-top: 1px solid rgba(59, 34, 25, 0.2);
+}
+.section-title {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.section-sub {
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.count {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.count-num {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: 40px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.count-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.count-over {
+  margin-top: 32px;
+  font-size: 18px;
+}
+.place {
+  margin-top: 36px;
+}
+.place-name {
+  margin: 4px 0;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.place-small {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.map-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 24px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+.map-btn:hover {
+  background: var(--brown);
+  color: var(--paper);
+}
+.contacts {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+}
+.contacts > * {
+  padding: 8px;
+}
+
+/* ---------- Invitation message ---------- */
+.invite {
+  padding: 96px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.invite-parents {
+  margin: 10px 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.invite-request {
+  margin-top: 32px;
+}
+.invite-guest {
+  margin: 10px 0;
+  font-size: 28px;
+  line-height: 1.3;
+  color: #8a6424;
+}
+
+/* ---------- Site credit ---------- */
+.credit {
+  position: relative;
+  z-index: 10;
+  padding: 26px 24px;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-montserrat);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #d4ae6a;
+  background: #271816;
+}
+.credit a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.credit a:hover {
+  color: #d4ae6a;
+}
