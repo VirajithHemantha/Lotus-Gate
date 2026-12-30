@@ -1,0 +1,102 @@
+:root {
+  --brown: #3b2219;
+  --paper: #faf5f2;
+  --ink: #3b2219;
+  --serif-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --serif-caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+}
+
+/* ---------- RSVP form ---------- */
+
+.rsvp-submit {
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: clamp(11px, 1.6svh, 13px);
+  padding: 0.9em 2.6em 0.9em 2.9em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.rsvp-form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+.rsvp-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rsvp-input {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 0;
+  padding: 6px 2px;
+  outline: none;
+}
+.rsvp-input:focus {
+  border-bottom-color: var(--ink);
+}
+.rsvp-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rsvp-option {
+  font-family: var(--serif-caps) !important;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 6px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.rsvp-option.is-active {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--paper);
+}
+.rsvp-error {
+  font-size: 12px;
+  color: #9b2c1f;
+  text-align: center;
+}
+.rsvp-submit {
+  margin-top: 4px;
+  align-self: center;
+  color: var(--paper);
+  background: var(--brown);
+  border: 1px solid var(--brown);
+}
+.rsvp-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rsvp-done {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+}
+.rsvp-thanks {
+  font-family: var(--serif-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 14px;
+}

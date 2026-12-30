@@ -1,5 +1,5 @@
 /**
- * The Monogram Letter — RSVP receiver (Google Apps Script)
+ * The Lotus Gate — RSVP receiver (Google Apps Script)
  *
  * Saves every RSVP from the invitation website into the "RSVP" tab of:
  * https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit
@@ -51,7 +51,7 @@ function doPost(e) {
 
 /* Open the /exec URL in a browser to check the script is live */
 function doGet() {
-  return json_({ ok: true, message: "The Monogram Letter RSVP endpoint is running" });
+  return json_({ ok: true, message: "The Lotus Gate RSVP endpoint is running" });
 }
 
 function getSheet_() {
